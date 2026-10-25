@@ -1,0 +1,11 @@
+# Artefactos de compilación
+build/
+*.obj
+*.exe
+*.ll
+*.s
+
+# Python
+__pycache__/
+*.pyc
+.venv/

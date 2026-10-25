@@ -1,0 +1,7 @@
+package main;
+func f(a int, a int) int {
+    return a;
+};
+func main() {
+    println(f(1, 2));
+};

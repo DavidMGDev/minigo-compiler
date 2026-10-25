@@ -1,0 +1,10 @@
+package main;
+func f() {
+    println(1);
+};
+func f() {
+    println(2);
+};
+func main() {
+    f();
+};

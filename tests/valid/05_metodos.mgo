@@ -1,0 +1,32 @@
+package main;
+
+// Metodos: parametros, retorno, recursion, void
+func add(a int, b int) int {
+    return a + b;
+};
+
+func max(a int, b int) int {
+    if a > b {
+        return a;
+    } else {
+        return b;
+    };
+};
+
+func greet() {
+    println(`hola desde greet`);
+};
+
+func fib(n int) int {
+    if n < 2 {
+        return n;
+    };
+    return fib(n - 1) + fib(n - 2);
+};
+
+func main() {
+    println(add(3, 4));
+    println(max(10, 20));
+    greet();
+    println(fib(10));
+};

@@ -1,0 +1,15 @@
+package main;
+
+// Inferencia de tipos primitivos (:= y var = expr)
+func main() {
+    x := 100;
+    y := 2.5;
+    z := true;
+    s := `texto`;
+    println(x);
+    println(y);
+    println(z);
+    println(s);
+    var w = x * 2;
+    println(w);
+};

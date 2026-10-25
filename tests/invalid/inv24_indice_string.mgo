@@ -1,0 +1,6 @@
+package main;
+func main() {
+    var s string = `hola`;
+    s[0] = 'H';
+    println(s);
+};

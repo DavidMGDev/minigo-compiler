@@ -1,0 +1,17 @@
+package main;
+
+// Cadenas raw e interpretadas: concatenacion, comparacion, longitud
+func main() {
+    var a string = `Hola`;
+    var b string = `Mundo`;
+    var c string = a + ` ` + b;
+    println(c);
+    println(len(c));
+    if a == `Hola` {
+        println(`igual`);
+    };
+    if a != b {
+        println(`distintos`);
+    };
+    println("cadena interpretada");
+};

@@ -1,0 +1,5 @@
+package main;
+func main() {
+    /* este comentario nunca se cierra
+    println(1);
+};
