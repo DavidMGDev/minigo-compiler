@@ -1,0 +1,19 @@
+package main;
+
+// Variables globales de tipos simples (rubrica: variables globales)
+var gi int = 42;
+var gf = 3.5;
+var gb bool = true;
+var gs string = `hola`;
+
+func main() {
+    var li int = gi + 8;
+    var lf float64 = gf * 2.0;
+    var lb bool = gb && false;
+    println(li);
+    println(lf);
+    println(lb);
+    println(gs);
+    var r rune = 'A';
+    println(r);
+};

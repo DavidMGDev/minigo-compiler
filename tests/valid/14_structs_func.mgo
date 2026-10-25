@@ -1,0 +1,25 @@
+package main;
+
+// Cobertura extra: struct como parametro y como tipo de retorno de funcion.
+type Punto struct {
+    x int;
+    y int;
+};
+
+func crear(a int, b int) Punto {
+    var p Punto;
+    p.x = a;
+    p.y = b;
+    return p;
+};
+
+func sumar(p Punto) int {
+    return p.x + p.y;
+};
+
+func main() {
+    var q Punto;
+    q = crear(7, 8);
+    println(sumar(q));
+    println(q.x);
+};

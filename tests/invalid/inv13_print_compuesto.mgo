@@ -1,0 +1,8 @@
+package main;
+type Punto struct {
+    x int;
+};
+func main() {
+    var p Punto;
+    println(p);
+};

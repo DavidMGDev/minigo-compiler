@@ -1,0 +1,9 @@
+package main;
+type Punto struct {
+    x int;
+    y int;
+};
+func main() {
+    var p Punto;
+    p.z = 5;
+};

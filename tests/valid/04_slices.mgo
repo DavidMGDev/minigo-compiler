@@ -1,0 +1,16 @@
+package main;
+
+// Slices: append, len, indexacion y asignacion
+func main() {
+    var s []int;
+    var i int = 0;
+    for i = 0; i < 5; i = i + 1 {
+        s = append(s, i * 10);
+    };
+    for i = 0; i < len(s); i = i + 1 {
+        println(s[i]);
+    };
+    println(len(s));
+    s[2] = 999;
+    println(s[2]);
+};

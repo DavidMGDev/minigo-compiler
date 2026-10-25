@@ -1,0 +1,32 @@
+package main;
+
+// Cobertura extra: declaracion en grupo (var/type), switch con init y
+// asignaciones compuestas bit a bit (&= |= <<= ^=).
+var (
+    base int = 12;
+    paso int = 3;
+);
+
+type (
+    Celsius  float64;
+    Etiqueta int;
+);
+
+func main() {
+    var f int = base;
+    f &= 10;   // 12 & 10 = 8
+    f |= 1;    // 8  | 1  = 9
+    f <<= 1;   // 9  << 1 = 18
+    f ^= 2;    // 18 ^ 2  = 16
+    println(f);
+
+    switch x := base + paso; x {
+    case 15:
+        println(`quince`);
+    default:
+        println(`otro`);
+    };
+
+    var c Celsius = 36.5;
+    println(c);
+};

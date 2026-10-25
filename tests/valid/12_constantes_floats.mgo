@@ -1,0 +1,19 @@
+package main;
+
+// Constantes sin tipo (estilo Go) y aritmetica de punto flotante
+func area(radio float64) float64 {
+    return 3.1416 * radio * radio;
+};
+
+func main() {
+    var f float64 = 2;
+    var g float64 = f / 4;
+    println(f);
+    println(g);
+    println(area(2.0));
+    var r rune = 'A';
+    println(r + 1);
+    if g < 1.0 {
+        println(`menor a uno`);
+    };
+};
