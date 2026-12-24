@@ -1284,7 +1284,7 @@ class LLVMEmitter(MiniGoVisitor):
         if not msvc_versions:
             msvc_versions = sorted(glob.glob(
                 r"C:\Program Files\Microsoft Visual Studio\2022\*\VC\Tools\MSVC\*"))
-        kit_versions = sorted(glob.glob(r"C:\Program Files (x86)\Windows Kits\10\Lib\*"))
+        kit_versions = sorted(glob.glob(r"C:\Program Files (x86)\Windows Kits\10\Lib\10.*"))
         if not msvc_versions or not kit_versions:
             return None
         msvc = msvc_versions[-1]
