@@ -1,21 +1,6 @@
-# Mini-Go compiler
+# Compilador Mini-GO
 
-A compiler for Mini-Go, a subset of Go, written in Python with ANTLR4 and LLVM (llvmlite). It parses a program, checks scopes and types against a symbol table, emits LLVM IR and links a native x86-64 Windows executable. A small Tkinter IDE jumps to the line and column of each error. The test suite has 14 valid programs, checked against their expected output, and 27 invalid ones, checked against their expected error.
-
-Final project for Compilers & Interpreters at Instituto Tecnológico de Costa Rica (San Carlos campus), taught by Prof. Oscar Víquez Acuña. Built by Kenneth Araya and David Molina, March to June 2026, and published here afterwards in a single commit. The rest of this README is in Spanish, as submitted.
-
-```powershell
-pip install -r requirements.txt
-python ide.py                      # IDE
-python minigoc.py tests/valid/05_metodos.mgo --emit-ir --run
-python tests/run_tests.py          # full test suite
-```
-
-Linking needs MSVC Build Tools 2022 and the Windows 10 SDK. Regenerating the parser needs Java 17+.
-
----
-
-## Compilador Mini-GO
+*[English version](README.md)*
 
 Proyecto Final — **Compiladores e Intérpretes**
 Instituto Tecnológico de Costa Rica, Sede Regional San Carlos

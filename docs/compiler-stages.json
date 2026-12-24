@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From Mini-Go source to a Windows executable",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "compiler-stages.html",
+    "legend": {
+      "entries": {
+        "external": { "label": "Input and output" },
+        "frontend": { "label": "Reads the program" },
+        "backend": { "label": "Writes machine code" },
+        "security": { "label": "Stops with an error" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "lanes": [
+    { "id": "files", "label": "Files" },
+    { "id": "front", "label": "Front end" },
+    { "id": "errors", "label": "If it is wrong", "variant": "exception" },
+    { "id": "back", "label": "Back end" }
+  ],
+  "mainPath": ["source", "lexer", "parser", "types", "ir", "object", "link", "exe"],
+  "nodes": [
+    { "id": "source", "lane": "files", "type": "external", "label": "Source file", "sublabel": "program.mgo" },
+    { "id": "lexer", "lane": "front", "type": "frontend", "label": "Lexer", "sublabel": "text to tokens, ANTLR4" },
+    { "id": "parser", "lane": "front", "type": "frontend", "label": "Parser", "sublabel": "tokens to tree, ANTLR4" },
+    { "id": "types", "lane": "front", "type": "frontend", "label": "Type checker", "sublabel": "scopes and types" },
+    { "id": "report", "lane": "errors", "type": "security", "label": "Error list", "sublabel": "line and column" },
+    { "id": "ir", "lane": "back", "type": "backend", "label": "LLVM IR", "sublabel": "written with llvmlite" },
+    { "id": "object", "lane": "back", "type": "backend", "label": "Object file", "sublabel": "x86-64 machine code" },
+    { "id": "link", "lane": "back", "type": "backend", "label": "Linker", "sublabel": "MSVC link.exe" },
+    { "id": "exe", "lane": "files", "type": "external", "label": "Executable", "sublabel": "program.exe" }
+  ],
+  "edges": [
+    { "id": "c1", "from": "source", "to": "lexer", "label": "text", "variant": "emphasis" },
+    { "id": "c2", "from": "lexer", "to": "parser", "label": "tokens", "variant": "emphasis" },
+    { "id": "c3", "from": "parser", "to": "types", "label": "tree", "variant": "emphasis" },
+    { "id": "c4", "from": "types", "to": "ir", "label": "typed tree", "variant": "emphasis" },
+    { "id": "c5", "from": "ir", "to": "object", "label": "compile", "variant": "emphasis" },
+    { "id": "c6", "from": "object", "to": "link", "label": ".obj", "variant": "emphasis" },
+    { "id": "c7", "from": "link", "to": "exe", "label": ".exe", "variant": "emphasis" },
+    { "id": "e1", "from": "lexer", "to": "report", "label": "bad symbol", "variant": "security", "role": "error" },
+    { "id": "e2", "from": "parser", "to": "report", "label": "bad syntax", "variant": "security", "role": "error" },
+    { "id": "e3", "from": "types", "to": "report", "label": "bad type", "variant": "security", "role": "error" }
+  ]
+}
